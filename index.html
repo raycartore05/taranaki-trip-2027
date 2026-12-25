@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taranaki family road trip</title>
+<meta name="claude:search" content="A two-day family road trip planner to Taranaki and New Plymouth with a highlighted budget, an animated route map and stop-by-stop cards with ratings, tips and links to photos and video walkthroughs. Like a travel itinerary or trip planner with a cost estimator.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fff; --ink:#1f2a2e; --muted:#5f6b70; --line:#e4e0d6;
+    --d1:#0e7c86; --d2:#d9622b; --gold:#f2b705; --hi:#0b3d45;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#0b3d45,#0e7c86);color:#fff;padding:28px 20px 70px}
+  header .wrap{max-width:1100px;margin:auto}
+  header h1{margin:0 0 4px;font-size:clamp(1.5rem,4vw,2.3rem)}
+  header p{margin:0;opacity:.9}
+  .wrap{max-width:1100px;margin:auto;padding:0 16px}
+  .budget{margin-top:-52px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:22px;display:grid;grid-template-columns:1fr 1.3fr;gap:24px;border:3px solid var(--gold)}
+  .total-box{background:#fff8dc;border-radius:14px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .total-box .lbl{font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+  .total-box .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;color:var(--hi);line-height:1.1;margin:6px 0}
+  .total-box .sub{font-size:.9rem;color:var(--muted)}
+  .people{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .people label{font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+  .people input{width:48px;font:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 4px;margin-left:4px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+  td.amt{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+  td small{color:var(--muted);display:block;font-size:.78rem}
+  td input{width:80px;font:inherit;text-align:right;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+  tr.tot td{border-bottom:none;font-weight:800;font-size:1.05rem;color:var(--hi)}
+  .tag{display:inline-block;font-size:.7rem;padding:1px 7px;border-radius:99px;background:#eef6f7;color:var(--d1);margin-left:4px;font-weight:600}
+  .tag.est{background:#fdf0e8;color:var(--d2)}
+  h2{margin:34px 0 12px;font-size:1.4rem}
+  .maprow{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+  #map{height:480px;border-radius:16px;border:1px solid var(--line);z-index:1}
+  .controls{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:16px}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tabs button{flex:1;font:inherit;font-weight:600;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;cursor:pointer}
+  .tabs button.on{color:#fff}
+  .tabs button[data-d="all"].on{background:var(--hi);border-color:var(--hi)}
+  .tabs button[data-d="1"].on{background:var(--d1);border-color:var(--d1)}
+  .tabs button[data-d="2"].on{background:var(--d2);border-color:var(--d2)}
+  .play{width:100%;font:inherit;font-weight:700;border:none;border-radius:10px;padding:10px;background:var(--gold);color:#3a2c00;cursor:pointer;margin-bottom:12px}
+  .legs{list-style:none;margin:0;padding:0;font-size:.9rem}
+  .legs li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:8px}
+  .legs li span:last-child{color:var(--muted);white-space:nowrap}
+  .gmaps{display:block;margin-top:10px;text-align:center;font-weight:600;color:var(--d1)}
+  .day{margin-top:8px}
+  .dayhead{display:flex;align-items:center;gap:10px;margin:28px 0 10px}
+  .dayhead .pill{color:#fff;font-weight:700;border-radius:99px;padding:4px 12px}
+  .stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .stop{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:16px;position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .stop:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .stop.active{outline:3px solid var(--gold)}
+  .stop .time{font-weight:800;font-size:.85rem}
+  .stop h3{margin:2px 0 4px;font-size:1.15rem}
+  .stars{color:var(--gold);letter-spacing:1px;font-size:1.05rem}
+  .stars .r{color:var(--ink);font-weight:700;margin-left:4px;letter-spacing:0;font-size:.9rem}
+  .stars .n{color:var(--muted);font-size:.8rem;letter-spacing:0}
+  .stop p{margin:8px 0;font-size:.93rem}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .meta span{font-size:.78rem;background:#f1efe9;border-radius:8px;padding:2px 8px}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .links a{font-size:.82rem;font-weight:600;text-decoration:none;border-radius:8px;padding:6px 10px;background:#eef6f7;color:var(--hi)}
+  .links a:hover{background:#d9eef0}
+  .tip{font-size:.85rem;background:#fffbea;border-left:4px solid var(--gold);padding:6px 10px;border-radius:6px;margin-top:8px}
+  .drive{font-size:.85rem;color:var(--muted);padding:2px 4px 2px 18px;margin:-4px 0 2px;border-left:3px dotted var(--line)}
+  .checklist{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .checklist label{display:block;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .checklist label:last-child{border-bottom:none}
+  footer{color:var(--muted);font-size:.8rem;padding:30px 16px 40px;max-width:1100px;margin:auto}
+  .num{display:inline-flex;width:26px;height:26px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .car{font-size:26px;line-height:26px}
+  @media (max-width:820px){.budget,.maprow{grid-template-columns:1fr}#map{height:360px}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <h1>🌋 Taranaki Family Road Trip</h1>
+  <p>Fri 1 – Sat 2 January 2027 · Hamilton → New Plymouth → Mt Taranaki views → Three Sisters → Home · 2012 Hyundai Santa Fe diesel</p>
+</div></header>
+
+<div class="wrap">
+
+<!-- ============ BUDGET ============ -->
+<section class="budget" id="budget">
+  <div class="total-box">
+    <div class="lbl">Estimated total for the trip</div>
+    <div class="big" id="grand">$0</div>
+    <div class="sub" id="range">range</div>
+    <div class="sub" style="margin-top:12px;font-weight:600;color:#0e7c86">Every stop on this trip is free. You only pay for fuel, the motel and food.</div>
+    <div class="sub" style="margin-top:8px">Change the orange boxes and the total updates.</div>
+  </div>
+  <div>
+    <table>
+      <tr><td>⛽ Diesel, whole trip incl. drive home<small id="s-fuel"></small></td><td class="amt" id="c-fuel"></td></tr>
+      <tr><td>🛣️ Road user charges (RUC)<small>$76 per 1,000 km</small></td><td class="amt" id="c-ruc"></td></tr>
+      <tr><td>🛏️ New Plymouth stay, 1 night <span class="tag est">your estimate</span><small>New Year and Festival of Lights season, so book early</small></td><td class="amt">$<input type="number" id="accom" value="300" step="10"></td></tr>
+      <tr><td>🍽️ Food and snacks <span class="tag est">your estimate</span><small>Dinner, breakfast, lunch and treats for 5</small></td><td class="amt">$<input type="number" id="food" value="300" step="10"></td></tr>
+      <tr><td>Festival of Lights, Te Rewa Rewa Bridge, Lake Mangamahoe, Paritutu Rock, Three Sisters <span class="tag">FREE</span></td><td class="amt">$0</td></tr>
+      <tr class="tot"><td>TOTAL</td><td class="amt" id="c-tot"></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ MAP ============ -->
+<h2>🗺️ Our route</h2>
+<div class="maprow">
+  <div id="map"></div>
+  <div class="controls">
+    <div class="tabs">
+      <button data-d="all" class="on">Both days</button>
+      <button data-d="1">Day 1</button>
+      <button data-d="2">Day 2</button>
+    </div>
+    <button class="play" id="play">▶ Play the drive</button>
+    <ul class="legs" id="legs"></ul>
+    <a class="gmaps" id="gm1" target="_blank" rel="noopener">Open Day 1 in Google Maps ↗</a>
+    <a class="gmaps" id="gm2" target="_blank" rel="noopener">Open Day 2 in Google Maps ↗</a>
+  </div>
+</div>
+
+<!-- ============ ITINERARY ============ -->
+<h2>📍 Stop by stop</h2>
+<div id="itinerary"></div>
+
+<h2>✅ To do before we go</h2>
+<div class="checklist">
+  <label><input type="checkbox" id="chk1"> Book New Plymouth accommodation for Fri 1 Jan</label>
+  <label><input type="checkbox" id="chk2"> Check Tongapōrutu low tide for Sat 2 Jan (MetService or LINZ tide tables) and adjust Day 2 times</label>
+  <label><input type="checkbox" id="chk3"> Check the RUC balance on the Santa Fe covers about 550 km</label>
+  <label><input type="checkbox" id="chk4"> Fill the tank in Hamilton (about two-thirds of a tank for the whole trip)</label>
+  <label><input type="checkbox" id="chk5"> Pack old shoes or jandals for the Three Sisters mud, a towel, jackets for the evening, sunscreen, water</label>
+  <label><input type="checkbox" id="chk6"> Check SH3 (Awakino Gorge, Mt Messenger) on the NZTA Journey Planner each morning</label>
+</div>
+
+</div>
+
+<footer>
+Distances and drive times are from OpenStreetMap routing, with a little extra added for stops. The start point is shown as Rototuna rather than an exact address. Star ratings are Google Maps ratings, checked December 2026. Festival of Lights dates and hours are from festivaloflights.nz. The Day 2 low tide at Tongapōrutu is an estimate worked forward from the 31 December tide table, so check it before you go. Diesel is the Gaspy national average of about $2.65/L on 20 Dec 2026, rounded up to $2.70. Accommodation and food are placeholders, so change them to your own numbers.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ---------------- DATA ---------------- */
+const HOME = "Rototuna North, Hamilton";
+const STOPS = [
+  {id:"home1", day:1, time:"12:30 PM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
+   desc:"Leave after lunch. The drive is about 3.5 hours on SH3 through Te Kūiti, the Awakino Gorge and along the wild Mōkau coast. Plan a toilet and stretch stop at Awakino or Mōkau."},
+  {id:"terewa", day:1, time:"4:30 PM", name:"Te Rewa Rewa Bridge & Coastal Walkway", lat:-39.0378, lng:174.1123,
+   rating:4.6, reviews:1992, cost:"Free", stay:"About 1 hour",
+   desc:"New Plymouth's famous white footbridge, shaped like a breaking wave or a whale's ribcage. Stand at the right spot and its curves frame Mt Taranaki perfectly. The Coastal Walkway runs along the sea from here into town.",
+   tip:"Free parking at the bridge car park off Clemow Road. Walk across, then about 200–400 m past the far end for the best view of the mountain. Best on a clear afternoon.",
+   q:"Te Rewa Rewa Bridge New Plymouth Mt Taranaki", site:"SEARCH"},
+  {id:"puke", day:1, time:"8:30 PM", name:"TSB Festival of Lights, Pukekura Park", lat:-39.0635, lng:174.0801,
+   rating:4.8, reviews:5870, cost:"Free", stay:"About 1.5–2 hours",
+   desc:"New Zealand's favourite summer festival: the whole of Pukekura Park lit up with glowing installations over the lakes, trees and paths, plus live music and roaming performers. It's on every night from 19 December to 24 January, so you'll be there right in the middle of it.",
+   tip:"Lights are on 8:30–11:00pm, rain or shine. Have dinner first, bring a jacket, and park a few streets away because it gets busy. Use the Fillis Street entrance.",
+   q:"TSB Festival of Lights Pukekura Park", site:"https://festivaloflights.nz/"},
+  {id:"mang", day:2, time:"8:00 AM", name:"Lake Mangamahoe", lat:-39.1232, lng:174.1247,
+   rating:4.7, reviews:256, cost:"Free", stay:"About 45 min",
+   desc:"A quiet lake in the forest just outside New Plymouth. On a calm morning, Mt Taranaki reflects in the water in one of the most photographed views in the region. There are ducks, swans and easy bush paths.",
+   tip:"Go early, while the water is still and before cloud builds on the mountain. Drive to the end of the road and walk 5 minutes to the lookout.",
+   q:"Lake Mangamahoe Mt Taranaki reflection", site:"SEARCH"},
+  {id:"parit", day:2, time:"9:15 AM", name:"Paritutu Rock", lat:-39.0597, lng:174.0234,
+   rating:4.8, reviews:1077, cost:"Free", stay:"About 1 hour",
+   desc:"A short, steep climb up an ancient volcanic plug right on the coast. From the top there's a 360° view of New Plymouth, the Sugar Loaf Islands, the port and Mt Taranaki. It's a real family-challenge moment.",
+   tip:"About 30 minutes up. The last part is rock scrambling with a chain to hold, so wear good shoes. Anyone who prefers not to climb can wait at Back Beach below.",
+   q:"Paritutu Rock climb New Plymouth", site:"SEARCH"},
+  {id:"tonga", day:2, time:"11:35 AM", name:"Three Sisters & Elephant Rock, Tongapōrutu", lat:-38.8174, lng:174.5913,
+   rating:4.7, reviews:1382, cost:"Free", stay:"About 1–1.5 hours",
+   desc:"Giant sea stacks and arches standing on a black-sand beach where the Tongapōrutu River meets the sea, with sea caves and carved cliffs. At low tide you can walk right out among them. It's on the way home.",
+   tip:"Only walkable around low tide. Low tide on Sat 2 Jan should be about noon (estimate), so check the tide table first. Expect deep mud near the start: wear old shoes or go barefoot. Toilets at the car park on Clifton Road.",
+   q:"Three Sisters Elephant Rock Tongaporutu", site:"SEARCH"},
+  {id:"home2", day:2, time:"4:15 PM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
+   desc:"Stop for lunch at Mōkau, 10 minutes north (try the whitebait fritters), then about 2.5 hours home on SH3."}
+];
+const LEGS = [
+  {day:1, from:"Home", to:"Te Rewa Rewa Bridge, New Plymouth", km:246.2, min:230},
+  {day:1, from:"Te Rewa Rewa Bridge", to:"Pukekura Park", km:5.6, min:12},
+  {day:1, from:"Around New Plymouth", to:"(motel, dinner)", km:10, min:20},
+  {day:2, from:"New Plymouth", to:"Lake Mangamahoe", km:11.0, min:15},
+  {day:2, from:"Lake Mangamahoe", to:"Paritutu Rock", km:16.1, min:22},
+  {day:2, from:"Paritutu Rock", to:"Three Sisters", km:72.9, min:65},
+  {day:2, from:"Three Sisters", to:"Home", km:178.5, min:165}
+];
+const ROUTE1 = [[175.289192,-37.739005],[175.293752,-37.750211],[175.308146,-37.746496],[175.329494,-37.769302],[175.34979,-37.799511],[175.34267,-37.816184],[175.358064,-37.827856],[175.306732,-37.916695],[175.33012,-38.007527],[175.27332,-38.049971],[175.236821,-38.055089],[175.222432,-38.076718],[175.234547,-38.101836],[175.229631,-38.152983],[175.205598,-38.173003],[175.211768,-38.185609],[175.181326,-38.252384],[175.145727,-38.293087],[175.144684,-38.317351],[175.167275,-38.338073],[175.157408,-38.373564],[175.132656,-38.378988],[175.115823,-38.409954],[175.070903,-38.4266],[175.060628,-38.443556],[175.012839,-38.46794],[175.004607,-38.481751],[174.9134,-38.512606],[174.90595,-38.53387],[174.824673,-38.589472],[174.736007,-38.621194],[174.731942,-38.646097],[174.706946,-38.674243],[174.684692,-38.677534],[174.62835,-38.653595],[174.618368,-38.679602],[174.619475,-38.698261],[174.627767,-38.699887],[174.613895,-38.708959],[174.617388,-38.727074],[174.590579,-38.811113],[174.608779,-38.849556],[174.592952,-38.876661],[174.599661,-38.894481],[174.581601,-38.907336],[174.568801,-38.899924],[174.555611,-38.904865],[174.525692,-38.953189],[174.507111,-38.966006],[174.470125,-38.958235],[174.438326,-38.982414],[174.369885,-39.001042],[174.26155,-38.99551],[174.105212,-39.051209],[174.111776,-39.038733],[174.079159,-39.063786]];
+const ROUTE2 = [[174.079159,-39.063786],[174.124074,-39.122454],[174.0819,-39.053474],[174.025293,-39.059801],[174.109002,-39.051394],[174.261291,-38.99556],[174.369885,-39.001042],[174.470125,-38.958235],[174.507111,-38.966006],[174.555611,-38.904865],[174.599661,-38.894481],[174.608779,-38.849556],[174.591238,-38.817413],[174.62835,-38.653595],[174.706946,-38.674243],[174.736007,-38.621194],[174.824673,-38.589472],[174.9134,-38.512606],[175.004607,-38.481751],[175.157408,-38.373564],[175.167275,-38.338073],[175.145727,-38.293087],[175.229631,-38.152983],[175.222432,-38.076718],[175.329655,-38.007524],[175.306732,-37.916695],[175.35717,-37.828751],[175.330311,-37.770541],[175.289192,-37.739005]].map(p=>[p[1],p[0]]);
+const R1 = ROUTE1.map(p=>[p[1],p[0]]);
+const COLORS = {1:"#0e7c86", 2:"#d9622b"};
+
+/* ---------------- BUDGET ---------------- */
+const TOTAL_KM = LEGS.reduce((s,l)=>s+l.km,0);
+const FUEL = TOTAL_KM*0.085*2.70, RUC = TOTAL_KM*0.076;
+const money = n => "$"+Math.round(n).toLocaleString("en-NZ");
+function set(id,t){document.getElementById(id).textContent=t}
+function calc(){
+  const g=id=>document.getElementById(id);
+  const ac = +g('accom').value||0, fd = +g('food').value||0;
+  const tot = FUEL+RUC+ac+fd;
+  set("c-fuel",money(FUEL)); set("s-fuel",`${Math.round(TOTAL_KM)} km × 8.5 L/100 km = ${(TOTAL_KM*0.085).toFixed(1)} L at $2.70/L`);
+  set("c-ruc",money(RUC)); set("c-tot",money(tot)); set("grand",money(tot));
+  set("range",`travel only (fuel + RUC): ${money(FUEL+RUC)} · no entry fees`);
+}
+["accom","food"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+calc();
+
+/* ---------------- ITINERARY CARDS ---------------- */
+function stars(r){ return `<span style="position:relative;display:inline-block;color:#ddd">★★★★★<span style="position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;width:${r/5*100}%;color:#f2b705">★★★★★</span></span>`; }
+const enc = encodeURIComponent;
+function dir(dest){ return `https://www.google.com/maps/dir/?api=1&origin=${enc(HOME)}&destination=${dest.lat},${dest.lng}&travelmode=driving`; }
+const itin = document.getElementById("itinerary");
+[1,2].forEach(d=>{
+  const head = document.createElement("div"); head.className="dayhead";
+  head.innerHTML = `<span class="pill" style="background:${COLORS[d]}">Day ${d}</span><strong>${d===1?"Friday 1 January · Drive to New Plymouth, bridge walk, Festival of Lights (overnight New Plymouth)":"Saturday 2 January · Mountain views, Paritutu, Three Sisters, home"}</strong>`;
+  itin.appendChild(head);
+  const grid = document.createElement("div"); grid.className="stops"; itin.appendChild(grid);
+  const dayLegs = LEGS.filter(l=>l.day===d && !l.from.startsWith("Around"));
+  STOPS.filter(s=>s.day===d).forEach((s,i)=>{
+    const c = document.createElement("div"); c.className="stop"; c.id="card-"+s.id;
+    c.style.borderTop = `5px solid ${COLORS[d]}`;
+    let html = `<div class="time" style="color:${COLORS[d]}">${s.time}</div><h3>${s.home?"🏠 ":""}${s.name}</h3>`;
+    if (s.rating) html += `<div class="stars">${stars(s.rating)}<span class="r">${s.rating}</span> <span class="n">(${s.reviews.toLocaleString()} Google reviews)</span></div>`;
+    html += `<p>${s.desc}</p>`;
+    if (s.cost) html += `<div class="meta"><span>💲 ${s.cost}</span><span>⏱️ ${s.stay}</span></div>`;
+    if (s.tip) html += `<div class="tip">💡 ${s.tip}</div>`;
+    if (s.q) html += `<div class="links">
+        <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${enc(s.q)}">📷 Photos</a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${enc(s.q+" walkthrough")}">▶️ Video walkthrough</a>
+        <a target="_blank" rel="noopener" href="${s.site==="SEARCH"?"https://www.google.com/search?q="+enc(s.q+" New Zealand"):s.site}">ℹ️ Official info</a>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}">📍 Map</a>
+      </div>`;
+    c.innerHTML = html;
+    c.addEventListener("click", e=>{ if(e.target.tagName!=="A") focusStop(s.id); });
+    grid.appendChild(c);
+    const leg = dayLegs[i + (d===2?1:0)];
+    if (leg && i < STOPS.filter(x=>x.day===d).length-1){
+      const dv = document.createElement("div"); dv.className="drive";
+      dv.textContent = `🚙 ${leg.km.toFixed(0)} km · about ${leg.min>=60?Math.floor(leg.min/60)+" h "+(leg.min%60)+" min":leg.min+" min"} drive to next stop`;
+      c.appendChild(dv);
+    }
+  });
+});
+
+/* ---------------- MAP ---------------- */
+const map = L.map("map",{scrollWheelZoom:false});
+map.getContainer().style.background="#e8efe4";
+let fallback=false;
+const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+tiles.on("tileerror",()=>{ if(fallback) return; fallback=true; map.removeLayer(tiles);
+L.marker([-39.2968,174.0634],{interactive:false,icon:L.divIcon({className:"",html:'<span style="font:700 13px system-ui;color:#5a4a3a;white-space:nowrap;text-shadow:0 0 3px #fff">▲ Mt Taranaki</span>',iconSize:[0,0],iconAnchor:[40,8]})}).addTo(map);
+[["Hamilton",-37.787,175.279],["Ōtorohanga",-38.186,175.21],["Te Kūiti",-38.335,175.165],["Awakino",-38.66,174.63],["Mōkau",-38.70,174.62],["Urenui",-38.995,174.39],["New Plymouth",-39.07,174.06]].forEach(([t,la,ln])=>L.marker([la,ln],{interactive:false,icon:L.divIcon({className:"",html:`<span style="font:600 12px system-ui;color:#4a5a5f;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff">${t}</span>`,iconSize:[0,0],iconAnchor:[-6,6]})}).addTo(map));
+});
+const line1 = L.polyline(R1,{color:COLORS[1],weight:5,opacity:.85}).addTo(map);
+const line2 = L.polyline(ROUTE2,{color:COLORS[2],weight:5,opacity:.85,dashArray:"1 0"}).addTo(map);
+const markers = {};
+let n=0;
+STOPS.forEach(s=>{
+  if (s.id==="home2") return;
+  n++;
+  const icon = L.divIcon({className:"",html:s.home?`<span class="num" style="background:#333">🏠</span>`:`<span class="num" style="background:${COLORS[s.day]}">${n-1}</span>`,iconSize:[26,26],iconAnchor:[13,13]});
+  const pop = `<strong>${s.name}</strong><br>${s.home?"Start and finish":`Day ${s.day} · ${s.time}`}${s.rating?`<br>${stars(s.rating)} ${s.rating}`:""}`;
+  markers[s.id] = L.marker([s.lat,s.lng],{icon}).addTo(map).bindPopup(pop);
+  markers[s.id].on("click",()=>highlight(s.id));
+});
+markers.home2 = markers.home1;
+function fitDay(d){
+  if (d==="1") map.fitBounds(line1.getBounds(),{padding:[30,30]});
+  else if (d==="2") map.fitBounds(line2.getBounds(),{padding:[30,30]});
+  else map.fitBounds(line1.getBounds().extend(line2.getBounds()),{padding:[30,30]});
+  line1.setStyle({opacity: d==="2"?0.2:0.85}); line2.setStyle({opacity: d==="1"?0.2:0.85});
+  renderLegs(d);
+}
+function renderLegs(d){
+  const ul = document.getElementById("legs"); ul.innerHTML="";
+  const sel = LEGS.filter(l=>d==="all"||String(l.day)===d);
+  sel.forEach(l=>{ const li=document.createElement("li");
+    li.innerHTML=`<span><b style="color:${COLORS[l.day]}">D${l.day}</b> ${l.from} → ${l.to}</span><span>${l.km.toFixed(0)} km</span>`; ul.appendChild(li); });
+  const km = sel.reduce((s,l)=>s+l.km,0);
+  const li=document.createElement("li"); li.style.fontWeight="700";
+  li.innerHTML=`<span>Total ${d==="all"?"trip":"Day "+d}</span><span>${km.toFixed(0)} km · ${(km*0.085).toFixed(1)} L · ${money(km*0.085*2.7)}</span>`; ul.appendChild(li);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); fitDay(b.dataset.d);
+}));
+function highlight(id){
+  document.querySelectorAll(".stop").forEach(c=>c.classList.remove("active"));
+  const c=document.getElementById("card-"+id); if(c){c.classList.add("active");}
+}
+function focusStop(id){
+  const s=STOPS.find(x=>x.id===id); map.setView([s.lat,s.lng],13,{animate:true});
+  markers[id].openPopup(); highlight(id);
+  document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
+}
+const gURL = pts => `https://www.google.com/maps/dir/${pts.map(enc).join("/")}`;
+document.getElementById("gm1").href = gURL([HOME,"-39.0378,174.1123","-39.0635,174.0801"]);
+document.getElementById("gm2").href = gURL(["-39.0635,174.0801","-39.1232,174.1247","-39.0597,174.0234","-38.8174,174.5913",HOME]);
+
+/* animated drive */
+let playing=false;
+document.getElementById("play").addEventListener("click",()=>{
+  if (playing) return; playing=true;
+  document.querySelector('.tabs button[data-d="all"]').click();
+  const all = R1.concat(ROUTE2.slice(1)), split = R1.length;
+  // densify for smooth motion
+  const pts=[]; for(let i=0;i<all.length-1;i++){const [a,b]=[all[i],all[i+1]];const steps=Math.max(2,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/0.004));for(let k=0;k<steps;k++)pts.push([a[0]+(b[0]-a[0])*k/steps,a[1]+(b[1]-a[1])*k/steps,i<split-1?1:2]);}
+  pts.push([...all[all.length-1],2]);
+  line1.setStyle({opacity:.15}); line2.setStyle({opacity:.15});
+  const t1=L.polyline([],{color:COLORS[1],weight:6}).addTo(map), t2=L.polyline([],{color:COLORS[2],weight:6}).addTo(map);
+  const car=L.marker(pts[0],{icon:L.divIcon({className:"",html:'<span class="car">🚙</span>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).addTo(map);
+  const stopsOrder=["terewa","puke","mang","parit","tonga","home2"]; let next=0; let i=0;
+  const btn=document.getElementById("play"); btn.textContent="Driving…";
+  (function step(){
+    const p=pts[i]; car.setLatLng(p); (p[2]===1?t1:t2).addLatLng(p);
+    if(p[2]===2 && t2.getLatLngs().length===1) t1.addLatLng(p);
+    const s=STOPS.find(x=>x.id===stopsOrder[next]);
+    if(s && map.distance(p,[s.lat,s.lng])<600){ markers[s.id].openPopup(); highlight(s.id); next++; i++; return setTimeout(step,1100); }
+    i++; if(i<pts.length) requestAnimationFrame(()=>setTimeout(step,12));
+    else { btn.textContent="▶ Play the drive again"; playing=false; setTimeout(()=>{map.removeLayer(t1);map.removeLayer(t2);map.removeLayer(car);line1.setStyle({opacity:.85});line2.setStyle({opacity:.85});},2500); }
+  })();
+});
+fitDay("all");
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

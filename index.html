@@ -75,6 +75,16 @@
   footer{color:var(--muted);font-size:.8rem;padding:30px 16px 40px;max-width:1100px;margin:auto}
   .num{display:inline-flex;width:26px;height:26px;border-radius:50%;color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
   .car{font-size:26px;line-height:26px}
+  .stop.mini{background:#f7f8f6;border-style:dashed}
+  .stop.mini h3{font-size:1rem}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tags span{font-size:.78rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+  .booked{background:#e9f7ef;border-left:4px solid #1f9d55;padding:8px 10px;border-radius:6px;margin-top:8px;font-size:.88rem}
+  .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .wxc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .wxc .t{font-size:2rem;font-weight:800;color:var(--hi)}
+  .wxc .rain{font-weight:700}
+  .dot{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #888;align-items:center;justify-content:center;font-size:11px}
   @media (max-width:820px){.budget,.maprow{grid-template-columns:1fr}#map{height:360px}}
 </style>
 </head>
@@ -82,7 +92,7 @@
 
 <header><div class="wrap">
   <h1>🌋 Taranaki Family Road Trip</h1>
-  <p>Fri 1 – Sat 2 January 2027 · Hamilton → New Plymouth → Mt Taranaki views → Three Sisters → Home · 2012 Hyundai Santa Fe diesel</p>
+  <p>Fri 1 – Sat 2 January 2027 · Leave 9am · Hamilton → Three Sisters → New Plymouth (Egmont Eco Leisure Park) → Festival of Lights → Home · 2012 Hyundai Santa Fe diesel</p>
 </div></header>
 
 <div class="wrap">
@@ -94,19 +104,31 @@
     <div class="big" id="grand">$0</div>
     <div class="sub" id="range">range</div>
     <div class="sub" style="margin-top:12px;font-weight:600;color:#0e7c86">Every stop on this trip is free. You only pay for fuel, the motel and food.</div>
-    <div class="sub" style="margin-top:8px">Change the orange boxes and the total updates.</div>
+    <div class="sub" style="margin-top:8px">Change the boxes on the right and the total updates.</div>
   </div>
   <div>
     <table>
       <tr><td>⛽ Diesel, whole trip incl. drive home<small id="s-fuel"></small></td><td class="amt" id="c-fuel"></td></tr>
       <tr><td>🛣️ Road user charges (RUC)<small>$76 per 1,000 km</small></td><td class="amt" id="c-ruc"></td></tr>
-      <tr><td>🛏️ New Plymouth stay, 1 night <span class="tag est">your estimate</span><small>New Year and Festival of Lights season, so book early</small></td><td class="amt">$<input type="number" id="accom" value="200" step="10"></td></tr>
+      <tr><td>🛏️ Egmont Eco Leisure Park, 1 night <span class="tag">BOOKED · PAID</span><small>Standard Family Room via Booking.com, non-refundable</small></td><td class="amt">$<input type="number" id="accom" value="135.11" step="0.01"></td></tr>
       <tr><td>🍽️ Food and snacks <span class="tag est">your estimate</span><small>Dinner, breakfast, lunch and treats for 5</small></td><td class="amt">$<input type="number" id="food" value="150" step="10"></td></tr>
-      <tr><td>Festival of Lights, Te Rewa Rewa Bridge, Lake Mangamahoe, Paritutu Rock, Three Sisters <span class="tag">FREE</span></td><td class="amt">$0</td></tr>
+      <tr><td>Three Sisters, Te Rewa Rewa Bridge, Paritutu Rock, Festival of Lights, Lake Mangamahoe, Puke Ariki <span class="tag">FREE</span></td><td class="amt">$0</td></tr>
       <tr class="tot"><td>TOTAL</td><td class="amt" id="c-tot"></td></tr>
     </table>
   </div>
 </section>
+
+<h2>🌦️ Weather forecast (checked 28 Dec, temperatures in °C)</h2>
+<div class="wx">
+  <div class="wxc"><strong>Fri 1 Jan · New Plymouth</strong><div class="t">22° / 21°</div>
+    <div class="rain">☁️ Mostly cloudy · 20% chance of rain · about 1 mm</div>
+    <p style="font-size:.88rem;color:var(--muted)">Another model (Yr.no) shows rain on and off all day, about 16 mm. Expect cloud with some showers. Still the better of the two days for outdoor stops.</p></div>
+  <div class="wxc"><strong>Sat 2 Jan · New Plymouth</strong><div class="t">22° / 18°</div>
+    <div class="rain">🌧️ Rain · 75% chance · about 15 mm · gusty</div>
+    <p style="font-size:.88rem;color:var(--muted)">Yr.no shows heavy rain in the morning and afternoon (about 28 mm), clearing by evening. Use the wet-weather plan on the Day 2 cards.</p></div>
+  <div class="wxc"><strong>What to pack</strong>
+    <p style="font-size:.9rem">Light rain jackets (it's warm and humid), old shoes or jandals for the Three Sisters mud, towels, a plastic bag for wet shoes, sunscreen and water. Check MetService for New Plymouth on Thursday night: forecasts this far out change.</p></div>
+</div>
 
 <!-- ============ MAP ============ -->
 <h2>🗺️ Our route</h2>
@@ -131,18 +153,20 @@
 
 <h2>✅ To do before we go</h2>
 <div class="checklist">
-  <label><input type="checkbox" id="chk1"> Book New Plymouth accommodation for Fri 1 Jan</label>
-  <label><input type="checkbox" id="chk2"> Check Tongapōrutu low tide for Sat 2 Jan (MetService or LINZ tide tables) and adjust Day 2 times</label>
-  <label><input type="checkbox" id="chk3"> Check the RUC balance on the Santa Fe covers about 550 km</label>
-  <label><input type="checkbox" id="chk4"> Fill the tank in Hamilton (about two-thirds of a tank for the whole trip)</label>
-  <label><input type="checkbox" id="chk5"> Pack old shoes or jandals for the Three Sisters mud, a towel, jackets for the evening, sunscreen, water</label>
-  <label><input type="checkbox" id="chk6"> Check SH3 (Awakino Gorge, Mt Messenger) on the NZTA Journey Planner each morning</label>
+  <label><input type="checkbox" id="chk1"> Accommodation booked and paid: Egmont Eco Leisure Park, check-in 5–9pm Fri, check-out 7–10am Sat</label>
+  <label><input type="checkbox" id="chk2"> Call 06 753 5720 to tell them we arrive about 5pm (the booking asks for your arrival time)</label>
+  <label><input type="checkbox" id="chk3"> Bring photo ID and a credit card for check-in</label>
+  <label><input type="checkbox" id="chk4"> Fill the tank completely in Hamilton before 9am. One tank covers the whole trip (about 46 L of 70 L)</label>
+  <label><input type="checkbox" id="chk5"> Check the RUC balance on the Santa Fe covers about 550 km</label>
+  <label><input type="checkbox" id="chk6"> Thursday night: check MetService for New Plymouth and decide on Paritutu (dry only)</label>
+  <label><input type="checkbox" id="chk7"> Saturday morning: check the NZTA Journey Planner for SH3 (Awakino Gorge) before leaving</label>
+  <label><input type="checkbox" id="chk8"> Pack rain jackets, old shoes for the mud, towels, snacks and water, plus groceries if cooking in the shared kitchen</label>
 </div>
 
 </div>
 
 <footer>
-Distances and drive times are from OpenStreetMap routing, with a little extra added for stops. The start point is shown as Rototuna rather than an exact address. Star ratings are Google Maps ratings, checked December 2026. Festival of Lights dates and hours are from festivaloflights.nz. The Day 2 low tide at Tongapōrutu is an estimate worked forward from the 31 December tide table, so check it before you go. Diesel is the Gaspy national average of about $2.65/L on 20 Dec 2026, rounded up to $2.70. Accommodation and food are placeholders, so change them to your own numbers.
+Distances and drive times are from OpenStreetMap routing, with time added for stops. The start point is shown as Rototuna rather than an exact address. Star ratings are Google Maps ratings, checked December 2026. Low tide at Port Taranaki is 11:21am on Fri 1 Jan (tide-forecast.com); Tongapōrutu is close to this. Festival of Lights dates and hours are from festivaloflights.nz. Weather is from the forecast checked on 28 Dec 2026 and will change. Diesel is the Gaspy national average of about $2.65/L, rounded up to $2.70. Food is an estimate, so change it to your own number.
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -150,47 +174,85 @@ Distances and drive times are from OpenStreetMap routing, with a little extra ad
 /* ---------------- DATA ---------------- */
 const HOME = "Rototuna North, Hamilton";
 const STOPS = [
-  {id:"home1", day:1, time:"12:30 PM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
-   desc:"Leave after lunch. The drive is about 3.5 hours on SH3 through Te Kūiti, the Awakino Gorge and along the wild Mōkau coast. Plan a toilet and stretch stop at Awakino or Mōkau."},
-  {id:"terewa", day:1, time:"4:30 PM", name:"Te Rewa Rewa Bridge & Coastal Walkway", lat:-39.0378, lng:174.1123,
+  {id:"home1", day:1, time:"9:00 AM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
+   desc:"Fill the tank completely in Hamilton before leaving. Take SH1 / SH39 to Ōtorohanga, then SH3 south.",
+   drive:"🚙 80 km · about 1 hour to Te Kūiti"},
+  {id:"tekuiti", day:1, mini:true, time:"10:00 AM", name:"Te Kūiti", lat:-38.3335, lng:175.1640, tags:["🚻 Toilets","📸 Big Shearer statue","⛽ Z, open 24/7"],
+   desc:"15-minute stretch stop. Take a family photo with the giant shearer statue on the main street.",
+   drive:"🚙 About 50 min through the Awakino Gorge"},
+  {id:"awktun", day:1, mini:true, time:"10:50 AM", name:"Awakino Gorge – historic tunnel rest area", lat:-38.6216, lng:174.7360, tags:["📸 Tunnel and river"],
+   desc:"5-minute photo stop at the old road tunnel. There are roadworks nearby, with a temporary 70 km/h limit over the holidays.",
+   drive:"🚙 About 10 min to Awakino"},
+  {id:"awakino", day:1, mini:true, time:"11:05 AM", name:"Awakino", lat:-38.6526, lng:174.6280, tags:["🚻 Public toilets, Briscoe St","⛽ Awakino Junction, 6am–9pm"],
+   desc:"10-minute toilet stop. This is the last fuel before Urenui, because Mōkau has no fuel station (not needed if you filled up in Hamilton).",
+   drive:"🚙 About 20 min along the Mōkau coast to Tongapōrutu"},
+  {id:"tonga", day:1, time:"11:30 AM", name:"Three Sisters & Elephant Rock, Tongapōrutu", lat:-38.8174, lng:174.5913,
+   rating:4.7, reviews:1382, cost:"Free", stay:"About 1 h 15 min",
+   desc:"Giant sea stacks and arches standing on a black-sand beach where the Tongapōrutu River meets the sea, with sea caves and carved cliffs. At low tide you can walk right out among them.",
+   tip:"Low tide is about 11:21am, so the timing is right. Expect deep mud near the start: wear old shoes or go barefoot. Toilets at the car park on Clifton Road. In heavy rain, only walk out if the river looks normal and the surf is calm.",
+   q:"Three Sisters Elephant Rock Tongaporutu", site:"SEARCH",
+   drive:"🚙 38 km · about 35 min over Mt Messenger (winding, don't stop) to Urenui"},
+  {id:"urenui", day:1, mini:true, time:"1:15 PM", name:"Lunch at Urenui", lat:-38.9979, lng:174.3906, tags:["🍽️ Four Square pies","🚻 Toilets at g.a.s. station","⛽ g.a.s., 24/7 diesel"],
+   desc:"45-minute lunch break. Pies from the Four Square, or a picnic at Urenui Beach if it's dry.",
+   drive:"🚙 29 km · about 30 min to Te Rewa Rewa Bridge"},
+  {id:"terewa", day:1, time:"2:30 PM", name:"Te Rewa Rewa Bridge & Coastal Walkway", lat:-39.0378, lng:174.1123,
    rating:4.6, reviews:1992, cost:"Free", stay:"About 1 hour",
    desc:"New Plymouth's famous white footbridge, shaped like a breaking wave or a whale's ribcage. Stand at the right spot and its curves frame Mt Taranaki perfectly. The Coastal Walkway runs along the sea from here into town.",
-   tip:"Free parking at the bridge car park off Clemow Road. Walk across, then about 200–400 m past the far end for the best view of the mountain. Best on a clear afternoon.",
-   q:"Te Rewa Rewa Bridge New Plymouth Mt Taranaki", site:"SEARCH"},
-  {id:"puke", day:1, time:"8:30 PM", name:"TSB Festival of Lights, Pukekura Park", lat:-39.0635, lng:174.0801,
-   rating:4.8, reviews:5870, cost:"Free", stay:"About 1.5–2 hours",
-   desc:"New Zealand's favourite summer festival: the whole of Pukekura Park lit up with glowing installations over the lakes, trees and paths, plus live music and roaming performers. It's on every night from 19 December to 24 January, so you'll be there right in the middle of it.",
-   tip:"Lights are on 8:30–11:00pm, rain or shine. Have dinner first, bring a jacket, and park a few streets away because it gets busy. Use the Fillis Street entrance.",
-   q:"TSB Festival of Lights Pukekura Park", site:"https://festivaloflights.nz/"},
-  {id:"mang", day:2, time:"8:00 AM", name:"Lake Mangamahoe", lat:-39.1232, lng:174.1247,
-   rating:4.7, reviews:256, cost:"Free", stay:"About 45 min",
-   desc:"A quiet lake in the forest just outside New Plymouth. On a calm morning, Mt Taranaki reflects in the water in one of the most photographed views in the region. There are ducks, swans and easy bush paths.",
-   tip:"Go early, while the water is still and before cloud builds on the mountain. Drive to the end of the road and walk 5 minutes to the lookout.",
-   q:"Lake Mangamahoe Mt Taranaki reflection", site:"SEARCH"},
-  {id:"parit", day:2, time:"9:15 AM", name:"Paritutu Rock", lat:-39.0597, lng:174.0234,
+   tip:"Free parking at the bridge car park off Clemow Road. Walk across, then about 200–400 m past the far end for the best view of the mountain (if the cloud lifts).",
+   q:"Te Rewa Rewa Bridge New Plymouth Mt Taranaki", site:"SEARCH",
+   drive:"🚙 10 km · about 18 min to Paritutu"},
+  {id:"parit", day:1, time:"3:45 PM", name:"Paritutu Rock (dry weather only)", lat:-39.0597, lng:174.0234,
    rating:4.8, reviews:1077, cost:"Free", stay:"About 1 hour",
-   desc:"A short, steep climb up an ancient volcanic plug right on the coast. From the top there's a 360° view of New Plymouth, the Sugar Loaf Islands, the port and Mt Taranaki. It's a real family-challenge moment.",
-   tip:"About 30 minutes up. The last part is rock scrambling with a chain to hold, so wear good shoes. Anyone who prefers not to climb can wait at Back Beach below.",
-   q:"Paritutu Rock climb New Plymouth", site:"SEARCH"},
-  {id:"tonga", day:2, time:"11:35 AM", name:"Three Sisters & Elephant Rock, Tongapōrutu", lat:-38.8174, lng:174.5913,
-   rating:4.7, reviews:1382, cost:"Free", stay:"About 1–1.5 hours",
-   desc:"Giant sea stacks and arches standing on a black-sand beach where the Tongapōrutu River meets the sea, with sea caves and carved cliffs. At low tide you can walk right out among them. It's on the way home.",
-   tip:"Only walkable around low tide. Low tide on Sat 2 Jan should be about noon (estimate), so check the tide table first. Expect deep mud near the start: wear old shoes or go barefoot. Toilets at the car park on Clifton Road.",
-   q:"Three Sisters Elephant Rock Tongaporutu", site:"SEARCH"},
-  {id:"home2", day:2, time:"4:15 PM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
-   desc:"Stop for lunch at Mōkau, 10 minutes north (try the whitebait fritters), then about 2.5 hours home on SH3."}
+   desc:"A short, steep climb up an ancient volcanic plug right on the coast. From the top there's a 360° view of New Plymouth, the Sugar Loaf Islands, the port and Mt Taranaki.",
+   tip:"Only climb if it's dry: the last part is a rock scramble holding a chain, which is unsafe when wet. If it's raining, walk the foreshore and see the Wind Wand instead.",
+   q:"Paritutu Rock climb New Plymouth", site:"SEARCH",
+   drive:"🚙 6 km · about 10 min to the accommodation"},
+  {id:"stay", day:1, time:"5:00 PM", name:"Check in – Egmont Eco Leisure Park & Backpackers", lat:-39.0707, lng:174.0698, stay_:true,
+   rating:null, cost:"$135.11 paid", stay:"Overnight",
+   desc:"12 Clawton Street, Westown, New Plymouth · 📞 06 753 5720. Standard Family Room, booked through Booking.com. Free parking and a shared kitchen if you want to cook dinner.",
+   booked:"✅ Booked and paid. Check-in is 5–9pm only, and check-out is 7–10am Saturday. Bring photo ID and a credit card. Call ahead to tell them your arrival time.",
+   q:"Egmont Eco Leisure Park New Plymouth", site:"SEARCH",
+   drive:"🚶 1.3 km · about 15 min walk to Pukekura Park (no parking needed)"},
+  {id:"puke", day:1, time:"8:30 PM", name:"TSB Festival of Lights, Pukekura Park", lat:-39.0635, lng:174.0801,
+   rating:4.8, reviews:5870, cost:"Free", stay:"About 2 hours",
+   desc:"New Zealand's favourite summer festival: the whole of Pukekura Park lit up with glowing installations over the lakes, trees and paths, plus live music and roaming performers.",
+   tip:"Leave the accommodation at about 8:15pm and walk. Lights are on 8:30–11:00pm, rain or shine, and sunset is about 8:50pm. Bring rain jackets.",
+   q:"TSB Festival of Lights Pukekura Park", site:"https://festivaloflights.nz/"},
+  {id:"mang", day:2, time:"8:30 AM", name:"Lake Mangamahoe (if calm)", lat:-39.1232, lng:174.1247,
+   rating:4.7, reviews:256, cost:"Free", stay:"About 45 min",
+   desc:"Breakfast and pack, then check out by about 8:15am. A quiet forest lake just outside town, where Mt Taranaki reflects in the water on a calm morning.",
+   tip:"Skip it in heavy rain: the mountain will be hidden in cloud. Drive to the end of the road and walk 5 minutes to the lookout.",
+   q:"Lake Mangamahoe Mt Taranaki reflection", site:"SEARCH",
+   drive:"🚙 11 km · about 15 min to Puke Ariki"},
+  {id:"ariki", day:2, time:"10:00 AM", name:"Puke Ariki museum", lat:-39.0565, lng:174.0759,
+   cost:"Free", stay:"About 1 hour",
+   desc:"Taranaki's museum on the waterfront, with stories of the mountain, Māori history, wildlife and the region's past. A great wet-weather stop. Closed on New Year's Day but open on Saturday the 2nd.",
+   tip:"If Saturday is dry and you skipped Paritutu on Friday, do Paritutu here instead. Wet plan: sleep in, check out at 9:30, museum 10–11, leave at 11.",
+   q:"Puke Ariki museum New Plymouth", site:"https://pukeariki.com/museum/visit-the-museum/",
+   drive:"🚙 83 km · about 1 h 10 min (toilet stop at Urenui if needed)"},
+  {id:"mokau", day:2, mini:true, time:"12:45 PM", name:"Lunch at Mōkau", lat:-38.6990, lng:174.6200, tags:["🍽️ Whitebait fritters","🚻 Toilets"],
+   desc:"45-minute lunch break by the Mōkau River. No fuel here, but Awakino Junction is 10 minutes north if you need it.",
+   drive:"🚙 About 2 hours to Te Kūiti, then home"},
+  {id:"tekuiti2", day:2, mini:true, time:"2:45 PM", name:"Te Kūiti", lat:-38.3335, lng:175.1640, tags:["🚻 Toilets","☕ Coffee"],
+   desc:"10-minute toilet stop. Before leaving New Plymouth, check the NZTA Journey Planner for SH3, because heavy rain can cause slips in the Awakino Gorge.",
+   drive:"🚙 80 km · about 1 hour home"},
+  {id:"home2", day:2, time:"3:45 PM", name:"Home – Rototuna", lat:-37.7390, lng:175.2892, home:true,
+   desc:"Home before dinner."}
 ];
 const LEGS = [
-  {day:1, from:"Home", to:"Te Rewa Rewa Bridge, New Plymouth", km:246.2, min:230},
-  {day:1, from:"Te Rewa Rewa Bridge", to:"Pukekura Park", km:5.6, min:12},
-  {day:1, from:"Around New Plymouth", to:"(motel, dinner)", km:10, min:20},
-  {day:2, from:"New Plymouth", to:"Lake Mangamahoe", km:11.0, min:15},
-  {day:2, from:"Lake Mangamahoe", to:"Paritutu Rock", km:16.1, min:22},
-  {day:2, from:"Paritutu Rock", to:"Three Sisters", km:72.9, min:65},
-  {day:2, from:"Three Sisters", to:"Home", km:178.5, min:165}
+  {day:1, from:"Home", to:"Three Sisters (via Te Kūiti, Awakino)", km:178.7, min:150},
+  {day:1, from:"Three Sisters", to:"Urenui", km:38.4, min:31},
+  {day:1, from:"Urenui", to:"Te Rewa Rewa Bridge", km:29.1, min:29},
+  {day:1, from:"Te Rewa Rewa", to:"Paritutu Rock", km:9.6, min:18},
+  {day:1, from:"Paritutu", to:"Egmont Eco Leisure Park", km:5.7, min:10},
+  {day:1, from:"Around New Plymouth", to:"(dinner; walk to festival)", km:5, min:10},
+  {day:2, from:"Accommodation", to:"Lake Mangamahoe", km:11.8, min:16},
+  {day:2, from:"Lake Mangamahoe", to:"Puke Ariki", km:11.4, min:15},
+  {day:2, from:"Puke Ariki", to:"Mōkau", km:83.3, min:69},
+  {day:2, from:"Mōkau", to:"Home (via Te Kūiti)", km:162.1, min:136}
 ];
-const ROUTE1 = [[175.289192,-37.739005],[175.293752,-37.750211],[175.308146,-37.746496],[175.329494,-37.769302],[175.34979,-37.799511],[175.34267,-37.816184],[175.358064,-37.827856],[175.306732,-37.916695],[175.33012,-38.007527],[175.27332,-38.049971],[175.236821,-38.055089],[175.222432,-38.076718],[175.234547,-38.101836],[175.229631,-38.152983],[175.205598,-38.173003],[175.211768,-38.185609],[175.181326,-38.252384],[175.145727,-38.293087],[175.144684,-38.317351],[175.167275,-38.338073],[175.157408,-38.373564],[175.132656,-38.378988],[175.115823,-38.409954],[175.070903,-38.4266],[175.060628,-38.443556],[175.012839,-38.46794],[175.004607,-38.481751],[174.9134,-38.512606],[174.90595,-38.53387],[174.824673,-38.589472],[174.736007,-38.621194],[174.731942,-38.646097],[174.706946,-38.674243],[174.684692,-38.677534],[174.62835,-38.653595],[174.618368,-38.679602],[174.619475,-38.698261],[174.627767,-38.699887],[174.613895,-38.708959],[174.617388,-38.727074],[174.590579,-38.811113],[174.608779,-38.849556],[174.592952,-38.876661],[174.599661,-38.894481],[174.581601,-38.907336],[174.568801,-38.899924],[174.555611,-38.904865],[174.525692,-38.953189],[174.507111,-38.966006],[174.470125,-38.958235],[174.438326,-38.982414],[174.369885,-39.001042],[174.26155,-38.99551],[174.105212,-39.051209],[174.111776,-39.038733],[174.079159,-39.063786]];
-const ROUTE2 = [[174.079159,-39.063786],[174.124074,-39.122454],[174.0819,-39.053474],[174.025293,-39.059801],[174.109002,-39.051394],[174.261291,-38.99556],[174.369885,-39.001042],[174.470125,-38.958235],[174.507111,-38.966006],[174.555611,-38.904865],[174.599661,-38.894481],[174.608779,-38.849556],[174.591238,-38.817413],[174.62835,-38.653595],[174.706946,-38.674243],[174.736007,-38.621194],[174.824673,-38.589472],[174.9134,-38.512606],[175.004607,-38.481751],[175.157408,-38.373564],[175.167275,-38.338073],[175.145727,-38.293087],[175.229631,-38.152983],[175.222432,-38.076718],[175.329655,-38.007524],[175.306732,-37.916695],[175.35717,-37.828751],[175.330311,-37.770541],[175.289192,-37.739005]].map(p=>[p[1],p[0]]);
+const ROUTE1 = [[175.289192,-37.739005],[175.293752,-37.750211],[175.308146,-37.746496],[175.329494,-37.769302],[175.34979,-37.799511],[175.34267,-37.816184],[175.358064,-37.827856],[175.306732,-37.916695],[175.33012,-38.007527],[175.27332,-38.049971],[175.236821,-38.055089],[175.222432,-38.076718],[175.234547,-38.101836],[175.229631,-38.152983],[175.205598,-38.173003],[175.211768,-38.185609],[175.181326,-38.252384],[175.145727,-38.293087],[175.144684,-38.317351],[175.167275,-38.338073],[175.157408,-38.373564],[175.132656,-38.378988],[175.115823,-38.409954],[175.070903,-38.4266],[175.060628,-38.443556],[175.012839,-38.46794],[175.004607,-38.481751],[174.9134,-38.512606],[174.90595,-38.53387],[174.824673,-38.589472],[174.736007,-38.621194],[174.731942,-38.646097],[174.706946,-38.674243],[174.684692,-38.677534],[174.62835,-38.653595],[174.618368,-38.679602],[174.619475,-38.698261],[174.627767,-38.699887],[174.613895,-38.708959],[174.617388,-38.727074],[174.590579,-38.811113],[174.597867,-38.819691],[174.591238,-38.817413],[174.608779,-38.849556],[174.592952,-38.876661],[174.593291,-38.90136],[174.555611,-38.904865],[174.525692,-38.953189],[174.507111,-38.966006],[174.470125,-38.958235],[174.4391,-38.982077],[174.390611,-38.997784],[174.261998,-38.99543],[174.105212,-39.051209],[174.111776,-39.038733],[174.10468,-39.050574],[174.04558,-39.063004],[174.025293,-39.059801],[174.061876,-39.058669],[174.069882,-39.070707],[174.0801,-39.0635]];
+const ROUTE2 = [[174.069882,-39.070707],[174.091511,-39.072798],[174.124074,-39.122454],[174.075727,-39.05655],[174.261291,-38.99556],[174.394009,-38.997807],[174.470125,-38.958235],[174.518636,-38.959489],[174.555611,-38.904865],[174.599723,-38.894362],[174.608779,-38.849556],[174.590579,-38.811113],[174.620129,-38.69887],[174.628668,-38.653371],[174.706946,-38.674243],[174.736007,-38.621194],[174.824673,-38.589472],[174.9134,-38.512606],[175.004607,-38.481751],[175.157408,-38.373564],[175.167275,-38.338073],[175.145727,-38.293087],[175.229631,-38.152983],[175.222432,-38.076718],[175.329655,-38.007524],[175.306732,-37.916695],[175.35717,-37.828751],[175.330311,-37.770541],[175.289192,-37.739005]].map(p=>[p[1],p[0]]);
 const R1 = ROUTE1.map(p=>[p[1],p[0]]);
 const COLORS = {1:"#0e7c86", 2:"#d9622b"};
 
@@ -217,17 +279,18 @@ function dir(dest){ return `https://www.google.com/maps/dir/?api=1&origin=${enc(
 const itin = document.getElementById("itinerary");
 [1,2].forEach(d=>{
   const head = document.createElement("div"); head.className="dayhead";
-  head.innerHTML = `<span class="pill" style="background:${COLORS[d]}">Day ${d}</span><strong>${d===1?"Friday 1 January · Drive to New Plymouth, bridge walk, Festival of Lights (overnight New Plymouth)":"Saturday 2 January · Mountain views, Paritutu, Three Sisters, home"}</strong>`;
+  head.innerHTML = `<span class="pill" style="background:${COLORS[d]}">Day ${d}</span><strong>${d===1?"Friday 1 January · Leave 9am · Three Sisters at low tide, Te Rewa Rewa, Festival of Lights (overnight Egmont Eco Leisure Park)":"Saturday 2 January · Lake Mangamahoe, Puke Ariki, lunch at Mōkau, home by about 3:45pm"}</strong>`;
   itin.appendChild(head);
   const grid = document.createElement("div"); grid.className="stops"; itin.appendChild(grid);
-  const dayLegs = LEGS.filter(l=>l.day===d && !l.from.startsWith("Around"));
   STOPS.filter(s=>s.day===d).forEach((s,i)=>{
-    const c = document.createElement("div"); c.className="stop"; c.id="card-"+s.id;
+    const c = document.createElement("div"); c.className="stop"+(s.mini?" mini":""); c.id="card-"+s.id;
     c.style.borderTop = `5px solid ${COLORS[d]}`;
-    let html = `<div class="time" style="color:${COLORS[d]}">${s.time}</div><h3>${s.home?"🏠 ":""}${s.name}</h3>`;
+    let html = `<div class="time" style="color:${COLORS[d]}">${s.time}</div><h3>${s.home?"🏠 ":s.stay_?"🛏️ ":s.mini?"⏸️ ":""}${s.name}</h3>`;
+    if (s.tags) html += `<div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div>`;
     if (s.rating) html += `<div class="stars">${stars(s.rating)}<span class="r">${s.rating}</span> <span class="n">(${s.reviews.toLocaleString()} Google reviews)</span></div>`;
     html += `<p>${s.desc}</p>`;
     if (s.cost) html += `<div class="meta"><span>💲 ${s.cost}</span><span>⏱️ ${s.stay}</span></div>`;
+    if (s.booked) html += `<div class="booked">${s.booked}</div>`;
     if (s.tip) html += `<div class="tip">💡 ${s.tip}</div>`;
     if (s.q) html += `<div class="links">
         <a target="_blank" rel="noopener" href="https://www.google.com/search?tbm=isch&q=${enc(s.q)}">📷 Photos</a>
@@ -238,12 +301,7 @@ const itin = document.getElementById("itinerary");
     c.innerHTML = html;
     c.addEventListener("click", e=>{ if(e.target.tagName!=="A") focusStop(s.id); });
     grid.appendChild(c);
-    const leg = dayLegs[i + (d===2?1:0)];
-    if (leg && i < STOPS.filter(x=>x.day===d).length-1){
-      const dv = document.createElement("div"); dv.className="drive";
-      dv.textContent = `🚙 ${leg.km.toFixed(0)} km · about ${leg.min>=60?Math.floor(leg.min/60)+" h "+(leg.min%60)+" min":leg.min+" min"} drive to next stop`;
-      c.appendChild(dv);
-    }
+    if (s.drive){ const dv=document.createElement("div"); dv.className="drive"; dv.textContent=s.drive; c.appendChild(dv); }
   });
 });
 
@@ -261,14 +319,18 @@ const line2 = L.polyline(ROUTE2,{color:COLORS[2],weight:5,opacity:.85,dashArray:
 const markers = {};
 let n=0;
 STOPS.forEach(s=>{
-  if (s.id==="home2") return;
-  n++;
-  const icon = L.divIcon({className:"",html:s.home?`<span class="num" style="background:#333">🏠</span>`:`<span class="num" style="background:${COLORS[s.day]}">${n-1}</span>`,iconSize:[26,26],iconAnchor:[13,13]});
+  if (s.id==="home2" || s.id==="tekuiti2") return;
+  let html;
+  if (s.home) html=`<span class="num" style="background:#333">🏠</span>`;
+  else if (s.stay_) html=`<span class="num" style="background:#1f9d55">🛏</span>`;
+  else if (s.mini) html=`<span class="dot" style="border-color:${COLORS[s.day]}">•</span>`;
+  else { n++; html=`<span class="num" style="background:${COLORS[s.day]}">${n}</span>`; }
+  const icon = L.divIcon({className:"",html,iconSize:[26,26],iconAnchor:[13,13]});
   const pop = `<strong>${s.name}</strong><br>${s.home?"Start and finish":`Day ${s.day} · ${s.time}`}${s.rating?`<br>${stars(s.rating)} ${s.rating}`:""}`;
   markers[s.id] = L.marker([s.lat,s.lng],{icon}).addTo(map).bindPopup(pop);
   markers[s.id].on("click",()=>highlight(s.id));
 });
-markers.home2 = markers.home1;
+markers.home2 = markers.home1; markers.tekuiti2 = markers.tekuiti;
 function fitDay(d){
   if (d==="1") map.fitBounds(line1.getBounds(),{padding:[30,30]});
   else if (d==="2") map.fitBounds(line2.getBounds(),{padding:[30,30]});
@@ -298,8 +360,8 @@ function focusStop(id){
   document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
 }
 const gURL = pts => `https://www.google.com/maps/dir/${pts.map(enc).join("/")}`;
-document.getElementById("gm1").href = gURL([HOME,"-39.0378,174.1123","-39.0635,174.0801"]);
-document.getElementById("gm2").href = gURL(["-39.0635,174.0801","-39.1232,174.1247","-39.0597,174.0234","-38.8174,174.5913",HOME]);
+document.getElementById("gm1").href = gURL([HOME,"-38.3335,175.1640","-38.8174,174.5913","-38.9979,174.3906","-39.0378,174.1123","-39.0597,174.0234","-39.0707,174.0698"]);
+document.getElementById("gm2").href = gURL(["-39.0707,174.0698","-39.1232,174.1247","-39.0565,174.0759","-38.6990,174.6200",HOME]);
 
 /* animated drive */
 let playing=false;
@@ -313,7 +375,7 @@ document.getElementById("play").addEventListener("click",()=>{
   line1.setStyle({opacity:.15}); line2.setStyle({opacity:.15});
   const t1=L.polyline([],{color:COLORS[1],weight:6}).addTo(map), t2=L.polyline([],{color:COLORS[2],weight:6}).addTo(map);
   const car=L.marker(pts[0],{icon:L.divIcon({className:"",html:'<span class="car">🚙</span>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).addTo(map);
-  const stopsOrder=["terewa","puke","mang","parit","tonga","home2"]; let next=0; let i=0;
+  const stopsOrder=["tekuiti","awakino","tonga","urenui","terewa","parit","stay","puke","mang","ariki","mokau","tekuiti2","home2"]; let next=0; let i=0;
   const btn=document.getElementById("play"); btn.textContent="Driving…";
   (function step(){
     const p=pts[i]; car.setLatLng(p); (p[2]===1?t1:t2).addLatLng(p);

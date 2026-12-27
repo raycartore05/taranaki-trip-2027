@@ -92,7 +92,7 @@
 
 <header><div class="wrap">
   <h1>🌋 Taranaki Family Road Trip</h1>
-  <p>Fri 1 – Sat 2 January 2027 · Leave 9am · Hamilton → Three Sisters → New Plymouth (Egmont Eco Leisure Park) → Festival of Lights → Home · 2012 Hyundai Santa Fe diesel</p>
+  <p>Fri 1 – Sat 2 January 2027 · Leave 9am · Hamilton → Three Sisters → Mt Taranaki (North Egmont) → New Plymouth (Egmont Eco Leisure Park) → Festival of Lights → Home · 2012 Hyundai Santa Fe diesel</p>
 </div></header>
 
 <div class="wrap">
@@ -112,7 +112,7 @@
       <tr><td>🛣️ Road user charges (RUC)<small>$76 per 1,000 km</small></td><td class="amt" id="c-ruc"></td></tr>
       <tr><td>🛏️ Egmont Eco Leisure Park, 1 night <span class="tag">BOOKED · PAID</span><small>Standard Family Room via Booking.com, non-refundable</small></td><td class="amt">$<input type="number" id="accom" value="135.11" step="0.01"></td></tr>
       <tr><td>🍽️ Food and snacks <span class="tag est">your estimate</span><small>Dinner, breakfast, lunch and treats for 5</small></td><td class="amt">$<input type="number" id="food" value="150" step="10"></td></tr>
-      <tr><td>Three Sisters, Te Rewa Rewa Bridge, Paritutu Rock, Festival of Lights, Lake Mangamahoe, Puke Ariki <span class="tag">FREE</span></td><td class="amt">$0</td></tr>
+      <tr><td>Three Sisters, Te Rewa Rewa Bridge, North Egmont walks, Festival of Lights, Lake Mangamahoe, Puke Ariki <span class="tag">FREE</span></td><td class="amt">$0</td></tr>
       <tr class="tot"><td>TOTAL</td><td class="amt" id="c-tot"></td></tr>
     </table>
   </div>
@@ -154,11 +154,11 @@
 <h2>✅ To do before we go</h2>
 <div class="checklist">
   <label><input type="checkbox" id="chk1"> Accommodation booked and paid: Egmont Eco Leisure Park, check-in 5–9pm Fri, check-out 7–10am Sat</label>
-  <label><input type="checkbox" id="chk2"> Call 06 753 5720 to tell them we arrive about 5pm (the booking asks for your arrival time)</label>
+  <label><input type="checkbox" id="chk2"> Call 06 753 5720 to tell them we arrive about 5:30pm (the booking asks for your arrival time)</label>
   <label><input type="checkbox" id="chk3"> Bring photo ID and a credit card for check-in</label>
-  <label><input type="checkbox" id="chk4"> Fill the tank completely in Hamilton before 9am. One tank covers the whole trip (about 46 L of 70 L)</label>
-  <label><input type="checkbox" id="chk5"> Check the RUC balance on the Santa Fe covers about 550 km</label>
-  <label><input type="checkbox" id="chk6"> Thursday night: check MetService for New Plymouth and decide on Paritutu (dry only)</label>
+  <label><input type="checkbox" id="chk4"> Fill the tank completely in Hamilton before 9am. One tank covers the whole trip (about 50 L of 70 L)</label>
+  <label><input type="checkbox" id="chk5"> Check the RUC balance on the Santa Fe covers about 600 km</label>
+  <label><input type="checkbox" id="chk6"> Thursday night: check MetService for New Plymouth (Friday afternoon for North Egmont; Saturday for Paritutu, dry only)</label>
   <label><input type="checkbox" id="chk7"> Saturday morning: check the NZTA Journey Planner for SH3 (Awakino Gorge) before leaving</label>
   <label><input type="checkbox" id="chk8"> Pack rain jackets, old shoes for the mud, towels, snacks and water, plus groceries if cooking in the shared kitchen</label>
 </div>
@@ -196,18 +196,18 @@ const STOPS = [
    desc:"45-minute lunch break. Pies from the Four Square, or a picnic at Urenui Beach if it's dry.",
    drive:"🚙 29 km · about 30 min to Te Rewa Rewa Bridge"},
   {id:"terewa", day:1, time:"2:30 PM", name:"Te Rewa Rewa Bridge & Coastal Walkway", lat:-39.0378, lng:174.1123,
-   rating:4.6, reviews:1992, cost:"Free", stay:"About 1 hour",
+   rating:4.6, reviews:1992, cost:"Free", stay:"About 45 min",
    desc:"New Plymouth's famous white footbridge, shaped like a breaking wave or a whale's ribcage. Stand at the right spot and its curves frame Mt Taranaki perfectly. The Coastal Walkway runs along the sea from here into town.",
    tip:"Free parking at the bridge car park off Clemow Road. Walk across, then about 200–400 m past the far end for the best view of the mountain (if the cloud lifts).",
    q:"Te Rewa Rewa Bridge New Plymouth Mt Taranaki", site:"SEARCH",
-   drive:"🚙 10 km · about 18 min to Paritutu"},
-  {id:"parit", day:1, time:"3:45 PM", name:"Paritutu Rock (dry weather only)", lat:-39.0597, lng:174.0234,
-   rating:4.8, reviews:1077, cost:"Free", stay:"About 1 hour",
-   desc:"A short, steep climb up an ancient volcanic plug right on the coast. From the top there's a 360° view of New Plymouth, the Sugar Loaf Islands, the port and Mt Taranaki.",
-   tip:"Only climb if it's dry: the last part is a rock scramble holding a chain, which is unsafe when wet. If it's raining, walk the foreshore and see the Wind Wand instead.",
-   q:"Paritutu Rock climb New Plymouth", site:"SEARCH",
-   drive:"🚙 6 km · about 10 min to the accommodation"},
-  {id:"stay", day:1, time:"5:00 PM", name:"Check in – Egmont Eco Leisure Park & Backpackers", lat:-39.0707, lng:174.0698, stay_:true,
+   drive:"🚙 33 km · about 35 min up Egmont Road to North Egmont"},
+  {id:"negmont", day:1, time:"3:50 PM", name:"North Egmont – on Mt Taranaki", lat:-39.2703, lng:174.0960,
+   rating:4.6, reviews:1025, cost:"Free", stay:"About 1 h 10 min",
+   desc:"Drive up Egmont Road through dense rainforest to the road end at 936 m on the slopes of Taranaki Maunga, in Te Papa-Kura-o-Taranaki national park. Walk the boardwalk to the Viewing Platform and the historic Camphouse, with views of the summit, the coast and (on a fine day) Ruapehu, Ngāuruhoe and Tongariro. Then do the short Connett Loop through moss-covered 'goblin' forest to a small lookout facing the mountain.",
+   tip:"The visitor centre closes at 3:30pm, but the walks, car park and toilets stay open. Parking is limited while the new visitor centre is built. Bring a warm layer, because it's cooler up there. If it's pouring and the mountain is in cloud, the forest walk is still worth it, or skip it and check in early.",
+   q:"North Egmont Taranaki viewing platform Connett loop", site:"https://www.doc.govt.nz/parks-and-recreation/places-to-go/taranaki/places/te-papa-kura-o-taranaki/north-egmont-area/",
+   drive:"🚙 29 km · about 30 min to the accommodation"},
+  {id:"stay", day:1, time:"5:30 PM", name:"Check in – Egmont Eco Leisure Park & Backpackers", lat:-39.0707, lng:174.0698, stay_:true,
    rating:null, cost:"$135.11 paid", stay:"Overnight",
    desc:"12 Clawton Street, Westown, New Plymouth · 📞 06 753 5720. Standard Family Room, booked through Booking.com. Free parking and a shared kitchen if you want to cook dinner.",
    booked:"✅ Booked and paid. Check-in is 5–9pm only, and check-out is 7–10am Saturday. Bring photo ID and a credit card. Call ahead to tell them your arrival time.",
@@ -227,7 +227,7 @@ const STOPS = [
   {id:"ariki", day:2, time:"10:00 AM", name:"Puke Ariki museum", lat:-39.0565, lng:174.0759,
    cost:"Free", stay:"About 1 hour",
    desc:"Taranaki's museum on the waterfront, with stories of the mountain, Māori history, wildlife and the region's past. A great wet-weather stop. Closed on New Year's Day but open on Saturday the 2nd.",
-   tip:"If Saturday is dry and you skipped Paritutu on Friday, do Paritutu here instead. Wet plan: sleep in, check out at 9:30, museum 10–11, leave at 11.",
+   tip:"If Saturday is dry, swap the museum for Paritutu Rock (16 km away, about 1 hour): a short, steep climb with 360° views, but the top is a rock scramble holding a chain, so only in dry weather. Wet plan: sleep in, check out at 9:30, museum 10–11, leave at 11.",
    q:"Puke Ariki museum New Plymouth", site:"https://pukeariki.com/museum/visit-the-museum/",
    drive:"🚙 83 km · about 1 h 10 min (toilet stop at Urenui if needed)"},
   {id:"mokau", day:2, mini:true, time:"12:45 PM", name:"Lunch at Mōkau", lat:-38.6990, lng:174.6200, tags:["🍽️ Whitebait fritters","🚻 Toilets"],
@@ -243,15 +243,15 @@ const LEGS = [
   {day:1, from:"Home", to:"Three Sisters (via Te Kūiti, Awakino)", km:178.7, min:150},
   {day:1, from:"Three Sisters", to:"Urenui", km:38.4, min:31},
   {day:1, from:"Urenui", to:"Te Rewa Rewa Bridge", km:29.1, min:29},
-  {day:1, from:"Te Rewa Rewa", to:"Paritutu Rock", km:9.6, min:18},
-  {day:1, from:"Paritutu", to:"Egmont Eco Leisure Park", km:5.7, min:10},
+  {day:1, from:"Te Rewa Rewa", to:"North Egmont (Mt Taranaki)", km:32.9, min:35},
+  {day:1, from:"North Egmont", to:"Egmont Eco Leisure Park", km:29.0, min:30},
   {day:1, from:"Around New Plymouth", to:"(dinner; walk to festival)", km:5, min:10},
   {day:2, from:"Accommodation", to:"Lake Mangamahoe", km:11.8, min:16},
   {day:2, from:"Lake Mangamahoe", to:"Puke Ariki", km:11.4, min:15},
   {day:2, from:"Puke Ariki", to:"Mōkau", km:83.3, min:69},
   {day:2, from:"Mōkau", to:"Home (via Te Kūiti)", km:162.1, min:136}
 ];
-const ROUTE1 = [[175.289192,-37.739005],[175.293752,-37.750211],[175.308146,-37.746496],[175.329494,-37.769302],[175.34979,-37.799511],[175.34267,-37.816184],[175.358064,-37.827856],[175.306732,-37.916695],[175.33012,-38.007527],[175.27332,-38.049971],[175.236821,-38.055089],[175.222432,-38.076718],[175.234547,-38.101836],[175.229631,-38.152983],[175.205598,-38.173003],[175.211768,-38.185609],[175.181326,-38.252384],[175.145727,-38.293087],[175.144684,-38.317351],[175.167275,-38.338073],[175.157408,-38.373564],[175.132656,-38.378988],[175.115823,-38.409954],[175.070903,-38.4266],[175.060628,-38.443556],[175.012839,-38.46794],[175.004607,-38.481751],[174.9134,-38.512606],[174.90595,-38.53387],[174.824673,-38.589472],[174.736007,-38.621194],[174.731942,-38.646097],[174.706946,-38.674243],[174.684692,-38.677534],[174.62835,-38.653595],[174.618368,-38.679602],[174.619475,-38.698261],[174.627767,-38.699887],[174.613895,-38.708959],[174.617388,-38.727074],[174.590579,-38.811113],[174.597867,-38.819691],[174.591238,-38.817413],[174.608779,-38.849556],[174.592952,-38.876661],[174.593291,-38.90136],[174.555611,-38.904865],[174.525692,-38.953189],[174.507111,-38.966006],[174.470125,-38.958235],[174.4391,-38.982077],[174.390611,-38.997784],[174.261998,-38.99543],[174.105212,-39.051209],[174.111776,-39.038733],[174.10468,-39.050574],[174.04558,-39.063004],[174.025293,-39.059801],[174.061876,-39.058669],[174.069882,-39.070707],[174.0801,-39.0635]];
+const ROUTE1 = [[175.289192,-37.739005],[175.293752,-37.750211],[175.308146,-37.746496],[175.329494,-37.769302],[175.34979,-37.799511],[175.34267,-37.816184],[175.358064,-37.827856],[175.306732,-37.916695],[175.33012,-38.007527],[175.27332,-38.049971],[175.236821,-38.055089],[175.222432,-38.076718],[175.234547,-38.101836],[175.229631,-38.152983],[175.205598,-38.173003],[175.211768,-38.185609],[175.181326,-38.252384],[175.145727,-38.293087],[175.144684,-38.317351],[175.167275,-38.338073],[175.157408,-38.373564],[175.132656,-38.378988],[175.115823,-38.409954],[175.070903,-38.4266],[175.060628,-38.443556],[175.012839,-38.46794],[175.004607,-38.481751],[174.9134,-38.512606],[174.90595,-38.53387],[174.824673,-38.589472],[174.736007,-38.621194],[174.731942,-38.646097],[174.706946,-38.674243],[174.684692,-38.677534],[174.62835,-38.653595],[174.618368,-38.679602],[174.619475,-38.698261],[174.627767,-38.699887],[174.613895,-38.708959],[174.617388,-38.727074],[174.590579,-38.811113],[174.597867,-38.819691],[174.591238,-38.817413],[174.608779,-38.849556],[174.592952,-38.876661],[174.593291,-38.90136],[174.555611,-38.904865],[174.525692,-38.953189],[174.507111,-38.966006],[174.470125,-38.958235],[174.4391,-38.982077],[174.390611,-38.997784],[174.261998,-38.99543],[174.105212,-39.051209],[174.111776,-39.038733],[174.114163,-39.043235],[174.10468,-39.050574],[174.10938,-39.051271],[174.118379,-39.0447],[174.124655,-39.042929],[174.131666,-39.059651],[174.143706,-39.069181],[174.147011,-39.089677],[174.155883,-39.096397],[174.156876,-39.099608],[174.152724,-39.112278],[174.154281,-39.118093],[174.151038,-39.13135],[174.147547,-39.134455],[174.144568,-39.148008],[174.142996,-39.166043],[174.14712,-39.181949],[174.14334,-39.19947],[174.132622,-39.215671],[174.123913,-39.223286],[174.108543,-39.248614],[174.100659,-39.255579],[174.094271,-39.26587],[174.096109,-39.270155],[174.094271,-39.26587],[174.100659,-39.255579],[174.108543,-39.248614],[174.123913,-39.223286],[174.132622,-39.215671],[174.14334,-39.19947],[174.14712,-39.181949],[174.142996,-39.166043],[174.145098,-39.145621],[174.122102,-39.132424],[174.112458,-39.120232],[174.114419,-39.103972],[174.097932,-39.08748],[174.096592,-39.080095],[174.091559,-39.072896],[174.088857,-39.076183],[174.07997,-39.078317],[174.077923,-39.074207],[174.072994,-39.075357],[174.071496,-39.070214],[174.069882,-39.070707],[174.0801,-39.0635]];
 const ROUTE2 = [[174.069882,-39.070707],[174.091511,-39.072798],[174.124074,-39.122454],[174.075727,-39.05655],[174.261291,-38.99556],[174.394009,-38.997807],[174.470125,-38.958235],[174.518636,-38.959489],[174.555611,-38.904865],[174.599723,-38.894362],[174.608779,-38.849556],[174.590579,-38.811113],[174.620129,-38.69887],[174.628668,-38.653371],[174.706946,-38.674243],[174.736007,-38.621194],[174.824673,-38.589472],[174.9134,-38.512606],[175.004607,-38.481751],[175.157408,-38.373564],[175.167275,-38.338073],[175.145727,-38.293087],[175.229631,-38.152983],[175.222432,-38.076718],[175.329655,-38.007524],[175.306732,-37.916695],[175.35717,-37.828751],[175.330311,-37.770541],[175.289192,-37.739005]].map(p=>[p[1],p[0]]);
 const R1 = ROUTE1.map(p=>[p[1],p[0]]);
 const COLORS = {1:"#0e7c86", 2:"#d9622b"};
@@ -279,7 +279,7 @@ function dir(dest){ return `https://www.google.com/maps/dir/?api=1&origin=${enc(
 const itin = document.getElementById("itinerary");
 [1,2].forEach(d=>{
   const head = document.createElement("div"); head.className="dayhead";
-  head.innerHTML = `<span class="pill" style="background:${COLORS[d]}">Day ${d}</span><strong>${d===1?"Friday 1 January · Leave 9am · Three Sisters at low tide, Te Rewa Rewa, Festival of Lights (overnight Egmont Eco Leisure Park)":"Saturday 2 January · Lake Mangamahoe, Puke Ariki, lunch at Mōkau, home by about 3:45pm"}</strong>`;
+  head.innerHTML = `<span class="pill" style="background:${COLORS[d]}">Day ${d}</span><strong>${d===1?"Friday 1 January · Leave 9am · Three Sisters at low tide, Te Rewa Rewa, North Egmont on Mt Taranaki, Festival of Lights (overnight Egmont Eco Leisure Park)":"Saturday 2 January · Lake Mangamahoe, Puke Ariki, lunch at Mōkau, home by about 3:45pm"}</strong>`;
   itin.appendChild(head);
   const grid = document.createElement("div"); grid.className="stops"; itin.appendChild(grid);
   STOPS.filter(s=>s.day===d).forEach((s,i)=>{
@@ -360,7 +360,7 @@ function focusStop(id){
   document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});
 }
 const gURL = pts => `https://www.google.com/maps/dir/${pts.map(enc).join("/")}`;
-document.getElementById("gm1").href = gURL([HOME,"-38.3335,175.1640","-38.8174,174.5913","-38.9979,174.3906","-39.0378,174.1123","-39.0597,174.0234","-39.0707,174.0698"]);
+document.getElementById("gm1").href = gURL([HOME,"-38.3335,175.1640","-38.8174,174.5913","-38.9979,174.3906","-39.0378,174.1123","-39.2703,174.0960","-39.0707,174.0698"]);
 document.getElementById("gm2").href = gURL(["-39.0707,174.0698","-39.1232,174.1247","-39.0565,174.0759","-38.6990,174.6200",HOME]);
 
 /* animated drive */
@@ -375,7 +375,7 @@ document.getElementById("play").addEventListener("click",()=>{
   line1.setStyle({opacity:.15}); line2.setStyle({opacity:.15});
   const t1=L.polyline([],{color:COLORS[1],weight:6}).addTo(map), t2=L.polyline([],{color:COLORS[2],weight:6}).addTo(map);
   const car=L.marker(pts[0],{icon:L.divIcon({className:"",html:'<span class="car">🚙</span>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:1000}).addTo(map);
-  const stopsOrder=["tekuiti","awakino","tonga","urenui","terewa","parit","stay","puke","mang","ariki","mokau","tekuiti2","home2"]; let next=0; let i=0;
+  const stopsOrder=["tekuiti","awakino","tonga","urenui","terewa","negmont","stay","puke","mang","ariki","mokau","tekuiti2","home2"]; let next=0; let i=0;
   const btn=document.getElementById("play"); btn.textContent="Driving…";
   (function step(){
     const p=pts[i]; car.setLatLng(p); (p[2]===1?t1:t2).addLatLng(p);
